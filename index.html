@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <!-- LocalBusiness + Organization schema -->
@@ -134,40 +134,102 @@
 <!-- ═══ HERO ═══ -->
 <style>
   #hero-section {
-    background-image:
-      linear-gradient(to bottom, rgba(22,8,22,0.35) 0%, rgba(22,8,22,0.20) 60%, rgba(22,8,22,0.55) 100%),
-      url("photos/branding/hero.jpeg");
-    background-size: cover;
-    background-position: right center;
-    background-color: #2a1129;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    min-height: 100vh;
+    background: #F7EFEA;
   }
-  @media (max-width: 640px) {
-    #hero-section {
-      /* Show the full branding graphic (logo + flowers) instead of an awkward
-         vertical crop. Image sits at the top; plum fills the space below it
-         where the CTA buttons live. */
-      min-height: 0 !important;
-      aspect-ratio: 1 / 1 !important;
-      display: block !important;
-      background-image: url("photos/branding/hero.jpeg") !important;
-      background-size: contain !important;
-      background-repeat: no-repeat !important;
-      background-position: top center !important;
-      background-color: var(--brand) !important;
-    }
+  .hero-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    padding: 112px 32px 64px;
+  }
+  .hero-photo { position: relative; overflow: hidden; }
+  .hero-photo img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 38% center;
+  }
+
+  /* Logo lockup: recreates the text from the old branded graphic */
+  .hero-logo { text-align: center; line-height: 1; }
+  .hero-logo .hl-by,
+  .hero-logo .hl-tag {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #7d5c4d;
+  }
+  .hero-logo .hl-by  { font-size: clamp(11px, 1.05vw, 15px); letter-spacing: 0.32em; }
+  .hero-logo .hl-tag { font-size: clamp(9px, 0.85vw, 12px); letter-spacing: 0.3em; }
+  .hero-logo .hl-name {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(64px, 7vw, 112px);
+    line-height: 1.05;
+    margin: 0;
+    padding: 0.04em 0.12em 0.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.04em;
+    background: linear-gradient(100deg, #5e4034 0%, #9c7763 35%, #6f5042 60%, #b08f7b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-logo .hl-name svg { width: 0.42em; height: 0.42em; flex-shrink: 0; }
+  .hero-logo .hl-rule {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 0.3em 0 1.1em;
+    color: #7d5c4d;
+    font-size: clamp(11px, 1.05vw, 15px);
+  }
+  .hero-logo .hl-rule::before,
+  .hero-logo .hl-rule::after { content: ""; width: 6em; height: 1px; background: currentColor; opacity: 0.55; }
+  .hero-logo .hl-svc {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(18px, 1.7vw, 24px);
+    letter-spacing: 0.3em;
+    color: #6e5045;
+    margin-bottom: 0.9em;
+  }
+
+  .hero-btns { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 900px) {
+    #hero-section { display: block; min-height: 0; }
+    .hero-panel { padding: 96px 20px 48px; gap: 36px; }
+    .hero-photo { aspect-ratio: 3 / 2; }
+    .hero-photo img { object-position: center; }
+    .hero-logo .hl-rule::before,
+    .hero-logo .hl-rule::after { width: 4em; }
   }
 </style>
-<section id="hero-section" style="min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;">
+<section id="hero-section">
 
-  <h1 class="sr-only">Bridal Hair and Makeup Artist in Dallas–Fort Worth, TX | Makeup &amp; Hair by Andreina</h1>
+  <div class="hero-panel">
+    <div class="hero-logo">
+      <p class="hl-by">Makeup and Hair by</p>
+      <h1 class="hl-name"><span class="sr-only">Bridal Hair and Makeup Artist in Dallas–Fort Worth, TX | Makeup &amp; Hair by </span>Andreina<svg viewBox="0 0 24 24" fill="none" stroke="#a5826e" stroke-width="1.4" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></h1>
+      <div class="hl-rule" aria-hidden="true">♡</div>
+      <p class="hl-svc">MAKEUP &amp; HAIR</p>
+      <p class="hl-tag">Enhancing your natural beauty</p>
+    </div>
+    <div class="hero-btns">
+      <a href="contact.html" class="btn btn-outline-dark">Book Your Date</a>
+      <a href="services.html" class="btn" style="background:transparent;color:var(--brand);border:none;padding-left:0;padding-right:0;font-size:11px;letter-spacing:1px;opacity:0.75;">See Services →</a>
+    </div>
+  </div>
 
-  <div style="position:absolute;bottom:72px;left:6%;z-index:2;">
-    <a href="contact.html" class="btn btn-outline-white" style="margin-right:12px;">Book Your Date</a>
-    <a href="services.html" class="btn" style="background:transparent;color:rgba(255,255,255,0.65);border:none;padding-left:0;font-size:11px;letter-spacing:1px;">See Services →</a>
+  <div class="hero-photo">
+    <img src="photos/branding/andreina-with-bride.jpeg" alt="Andreina applying eye makeup to a bride in her Rockwall, TX studio" width="1742" height="1162" fetchpriority="high">
   </div>
-  <div style="position:absolute;bottom:28px;left:50%;animation:bounce-y 2.2s ease-in-out infinite;z-index:2;opacity:0.4;">
-    <svg width="20" height="20" fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-  </div>
+
 </section>
 
 <!-- ═══ MARQUEE BAND ═══ -->
