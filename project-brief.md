@@ -39,6 +39,6 @@ From intake seed context (June 6, 2026):
 
 ## Additional Opportunities
 - **Blog / SEO content:** First website means zero existing Google presence — blog content starting with local SEO keywords would accelerate organic visibility significantly
-- **Keyword research:** Run `keyword-research` agent once client-profile.md is more complete
+- **Keyword research:** Use the `keyword-research` skill once client-profile.md is more complete
 - **Landing pages:** If she wants to target multiple DFW cities explicitly (Frisco, McKinney, Plano, etc.)
 - **GlossGenius / booking integration:** Embed a booking widget once she sets up an account

@@ -1,0 +1,5 @@
+# Keep project notes, keyword lists and scripts off the public website
+*.md
+*.csv
+*.py
+.claude
